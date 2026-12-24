@@ -27,7 +27,6 @@ module SitemapGenerator
       # * +images+
       # * +video+/+videos+
       # * +news+
-      # * +mobile+
       # * +alternate+/+alternates+
       # * +pagemap+
       def initialize(path, options = {}) # rubocop:disable Metrics/AbcSize, Metrics/CyclomaticComplexity, Metrics/MethodLength, Metrics/PerceivedComplexity
@@ -45,7 +44,7 @@ module SitemapGenerator
         SitemapGenerator::Utilities.assert_valid_keys(
           options,
           :priority, :changefreq, :lastmod, :expires, :host,
-          :images, :video, :news, :videos, :mobile,
+          :images, :video, :news, :videos,
           :alternate, :alternates, :pagemap
         )
         SitemapGenerator::Utilities.reverse_merge!(
@@ -56,7 +55,6 @@ module SitemapGenerator
           images: [],
           news: {},
           videos: [],
-          mobile: false,
           alternates: []
         )
         raise 'Cannot generate a url without a host' unless SitemapGenerator::Utilities.present?(options[:host])
@@ -81,7 +79,6 @@ module SitemapGenerator
           images: prepare_images(options[:images], options[:host]),
           news: prepare_news(options[:news]),
           videos: options[:videos],
-          mobile: options[:mobile],
           alternates: prepare_alternates(options[:alternates], options[:host]),
           pagemap: options[:pagemap]
         )
@@ -176,8 +173,6 @@ module SitemapGenerator
             attributes[:media] = alternate[:media].to_s if SitemapGenerator::Utilities.present?(alternate[:media])
             builder.xhtml :link, attributes
           end
-
-          builder.mobile :mobile unless SitemapGenerator::Utilities.blank?(self[:mobile])
 
           unless SitemapGenerator::Utilities.blank?(self[:pagemap])
             builder.pagemap :PageMap do

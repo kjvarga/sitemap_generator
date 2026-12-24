@@ -59,7 +59,6 @@ Adds a URL to the current sitemap. Called inside a `create` block.
 | `images` | Array | `[]` | Array of image hashes (`loc`, `title`, `caption`, `geo_location`, `license`). |
 | `videos` | Array | `[]` | Array of video hashes (see [README](../README.md#video-sitemaps)). |
 | `news` | Hash | `nil` | Google News sitemap entry. |
-| `mobile` | Boolean | `false` | Include mobile namespace. |
 | `pagemap` | Hash | `nil` | Google PageMap data block. |
 | `alternates` | Array | `[]` | Alternate language links (`href`, `lang`). |
 
