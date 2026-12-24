@@ -31,7 +31,7 @@ module SitemapGenerator
   class SitemapFinalizedError < SitemapError
   end
 
-  Utilities.with_warnings(nil) do # rubocop:disable Metrics/BlockLength
+  Utilities.with_warnings(nil) do
     # rubocop:disable Lint/ConstantDefinitionInBlock
     VERSION = File.read("#{File.dirname(__FILE__)}/../VERSION").strip
     MAX_SITEMAP_FILES    = 50_000        # max sitemap links per index file
@@ -41,7 +41,6 @@ module SitemapGenerator
     MAX_SITEMAP_FILESIZE = 50_000_000    # bytes
     SCHEMAS = {
       'image' => 'http://www.google.com/schemas/sitemap-image/1.1',
-      'mobile' => 'http://www.google.com/schemas/sitemap-mobile/1.0',
       'news' => 'http://www.google.com/schemas/sitemap-news/0.9',
       'pagemap' => 'http://www.google.com/schemas/sitemap-pagemap/1.0',
       'video' => 'http://www.google.com/schemas/sitemap-video/1.1'

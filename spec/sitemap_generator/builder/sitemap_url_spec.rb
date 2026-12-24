@@ -30,6 +30,11 @@ RSpec.describe SitemapGenerator::Builder::SitemapUrl do
     expect(url[:lastmod]).to eq(lastmod)
   end
 
+  it 'does not accept the removed :mobile option' do
+    expect { new_url('/home', host: 'http://example.com', mobile: true) }
+      .to raise_error(ArgumentError, 'Unknown key(s): mobile')
+  end
+
   context 'when given string option keys' do
     let(:url) { new_url('/home', 'host' => 'http://string.com', 'priority' => 1) }
 

@@ -1,5 +1,9 @@
 # Changelog
 
+## 8.0.0
+
+* **Breaking:** Remove mobile sitemap support. Google deprecated the format in August 2022 and no other search engine supported it. The `:mobile` option on `add` now raises an `ArgumentError` like any other unknown option, `SitemapGenerator::SCHEMAS['mobile']` is gone, and `xmlns:mobile` is no longer declared on `<urlset>`. To upgrade, remove `:mobile` from your `add` calls. [#498](https://github.com/kjvarga/sitemap_generator/issues/498)
+
 ## 7.1.1
 
 * Fix: `rake sitemap:clean` (`clean_files`) now respects the configured `sitemaps_path`/`public_path` and also removes uncompressed `.xml` sitemaps, instead of only deleting hardcoded `public/sitemap*.xml.gz` files. [#474](https://github.com/kjvarga/sitemap_generator/issues/474) [#502](https://github.com/kjvarga/sitemap_generator/pull/502)

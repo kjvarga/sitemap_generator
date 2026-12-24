@@ -9,7 +9,7 @@ Sitemaps adhere to the [Sitemap 0.9 protocol][sitemap_protocol] specification.
 ## Features
 
 * Framework agnostic
-* Supports [News sitemaps][sitemap_news], [Video sitemaps][sitemap_video], [Image sitemaps][sitemap_images], Mobile sitemaps *(deprecated)*, [PageMap sitemaps][sitemap_pagemap] and [Alternate Links][alternate_links]
+* Supports [News sitemaps][sitemap_news], [Video sitemaps][sitemap_video], [Image sitemaps][sitemap_images], [PageMap sitemaps][sitemap_pagemap] and [Alternate Links][alternate_links]
 * Supports read-only filesystems like Heroku via uploading to a remote host like Amazon S3
 * Adheres to the [Sitemap 0.9 protocol][sitemap_protocol]
 * Handles millions of links
@@ -118,9 +118,6 @@ Sitemap stats: 3 links / 1 sitemaps / 0m00s
       * [Example](#example-4)
       * [Supported options](#supported-options-4)
       * [Alternates Example](#alternates-example)
-    * [Mobile Sitemaps](#mobile-sitemaps)
-      * [Example](#example-5)
-      * [Supported options](#supported-options-5)
   * [Compatibility](#compatibility)
   * [Licence](#licence)
 
@@ -1152,25 +1149,6 @@ SitemapGenerator::Sitemap.create do
     ])
 end
 ```
-
-### Mobile Sitemaps
-
-Mobile sitemaps include a specific `<mobile:mobile/>` tag.
-
-> **Deprecated**: Google deprecated mobile sitemaps in August 2022. No other major search engines supported this format. Responsive design is the recommended approach for mobile-friendly content.
-
-#### Example
-
-```ruby
-SitemapGenerator::Sitemap.default_host = "http://www.example.com"
-SitemapGenerator::Sitemap.create do
-  add('/index.html', :mobile => true)
-end
-```
-
-#### Supported options
-
-* `:mobile` - Presence of this option will turn on the mobile flag regardless of value.
 
 ## Compatibility
 
